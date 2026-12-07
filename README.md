@@ -139,6 +139,21 @@ pnpm build
 
 `pnpm typecheck` runs TypeScript without emitting files. `pnpm verify:engine` runs the deterministic recovery-engine suite. `pnpm build` creates the local Vite production output in `dist/`; generated output is ignored by Git.
 
+## Developer Documentation
+
+- [Architecture](docs/ARCHITECTURE.md) — application structure, decision lifecycle, data flow, and current system boundaries.
+- [Methodology](docs/METHODOLOGY.md) — synthetic data generation, heuristic scoring, policy, simulation, verification, and offline experiment methodology.
+
+## Continuous Integration
+
+GitHub Actions runs the repository quality checks on pushes to the main branch and on pull requests targeting main:
+
+- TypeScript type checking (`pnpm typecheck`)
+- Deterministic engine verification (`pnpm verify:engine`)
+- Production build (`pnpm build`)
+
+The workflow is defined in [`.github/workflows/ci.yml`](.github/workflows/ci.yml). A green workflow run is the evidence that these checks passed for that commit; local or historical results should not be treated as a substitute for the current run.
+
 ## Data / Privacy
 
 The demo uses synthetic payment journeys generated locally. It does not require production payment data, customer data, payment credentials, or third-party service credentials.
